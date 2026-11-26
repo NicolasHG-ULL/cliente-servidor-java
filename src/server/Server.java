@@ -122,6 +122,7 @@ public class Server {
 
                     switch (command) {
                         case "LIST_SERVICES":
+                            server.reloadServices();
                             List<String> names = server.getServiceNames();
                             dataOut.writeInt(names.size());
                             for (String n : names) {
@@ -175,12 +176,6 @@ public class Server {
 
                         case "DEACTIVATE_SERVICE":
                             server.clearActiveService();
-                            break;
-
-                        case "RELOAD_SERVICES":
-                            server.reloadServices();
-                            dataOut.writeUTF("Lista de servicios recargada con éxito.");
-                            dataOut.flush();
                             break;
 
                         case "EXIT":

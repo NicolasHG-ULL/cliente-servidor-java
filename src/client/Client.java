@@ -26,8 +26,7 @@ public class Client {
                 System.out.println("1. Mostrar servicios disponibles");
                 System.out.println("2. Ejecutar un servicio");
                 System.out.println("3. Subir un nuevo servicio");
-                System.out.println("4. Refrescar lista de servicios");
-                System.out.println("5. Salir");
+                System.out.println("4. Salir");
                 System.out.print("Opción: ");
                 mainMenuOption = scanner.nextInt();
                 scanner.nextLine(); // Consumir salto de línea
@@ -60,11 +59,6 @@ public class Client {
                         uploadJarFile(scanner, dataOut, dataIn);
                         break;
                     case 4:
-                        dataOut.writeUTF("RELOAD_SERVICES");
-                        dataOut.flush();
-                        System.out.println(dataIn.readUTF());
-                        break;
-                    case 5:
                         System.out.println("Saliendo del cliente. ¡Hasta luego!");
                         dataOut.writeUTF("EXIT");
                         dataOut.flush();
