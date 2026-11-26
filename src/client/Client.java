@@ -67,7 +67,7 @@ public class Client {
                         System.out.println("Opción no válida. Intente de nuevo.");
                 }
 
-            } while (mainMenuOption != 5);
+            } while (mainMenuOption != 4);
 
         } catch (IOException e) {
             System.err.println("Error al conectar con el servidor: " + e.getMessage());
